@@ -18,14 +18,35 @@
         <%= form.text_field :first_name, class: "form-control form-control-sm", placeholder: "First name" %>
       </div>
 
-      <div class="col-12 col-md-4">
-        <%= form.label :middle_name, "Middle name", class: "form-label small mb-1" %>
-        <%= form.text_field :middle_name, class: "form-control form-control-sm", placeholder: "Middle name" %>
-      </div>
 
       <div class="col-12 col-md-4">
         <%= form.label :last_name, "Last name", class: "form-label small mb-1" %>
         <%= form.text_field :last_name, class: "form-control form-control-sm", placeholder: "Last name" %>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="mb-3">
+    <legend class="h6 fw-bold mb-2">Employment information</legend>
+    <div class="row g-2">
+      <div class="col-12 col-md-4">
+        <%= form.label :job_title, "Job title", class: "form-label small mb-1" %>
+        <%= form.text_field :job_title, class: "form-control form-control-sm", placeholder: "Job title" %>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <%= form.label :date_of_birth, "Date of birth", class: "form-label small mb-1" %>
+        <%= form.date_field :date_of_birth, class: "form-control form-control-sm" %>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <%= form.label :date_of_joining, "Date of joining", class: "form-label small mb-1" %>
+        <%= form.date_field :date_of_joining, class: "form-control form-control-sm" %>
+      </div>
+
+      <div class="col-12">
+        <%= form.label :about, "About", class: "form-label small mb-1" %>
+        <%= form.text_area :about, class: "form-control form-control-sm", rows: 4, placeholder: "A short employee profile" %>
       </div>
     </div>
   </fieldset>
@@ -61,11 +82,6 @@
       <div class="col-12 col-md-6">
         <%= form.label :address_line_1, "Address line 1", class: "form-label small mb-1" %>
         <%= form.text_field :address_line_1, class: "form-control form-control-sm", placeholder: "Street address" %>
-      </div>
-
-      <div class="col-12 col-md-6">
-        <%= form.label :address_line_2, "Address line 2", class: "form-label small mb-1" %>
-        <%= form.text_field :address_line_2, class: "form-control form-control-sm", placeholder: "Apartment, suite, etc." %>
       </div>
     </div>
   </fieldset>

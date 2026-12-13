@@ -45,8 +45,9 @@ class EmployeesController < ApplicationController
 
     def employee_params
         params.require(:employee).permit(
-            :first_name, :middle_name, :last_name, :personal_email,
-            :city, :state, :country, :pincode, :address_line_1, :address_line_2
+            :first_name, :last_name, :personal_email,
+            :city, :state, :country, :pincode, :address_line_1,
+            :date_of_birth, :job_title, :date_of_joining, :about
         )
     end
 end
