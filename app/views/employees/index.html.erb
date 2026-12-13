@@ -1,0 +1,101 @@
+<% content_for :title, "Employees | HR Mitra" %>
+
+<section class="container py-5">
+  <header class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+    <div>
+      <p class="small fw-bold text-primary text-uppercase mb-2">People directory</p>
+      <h1 class="display-6 fw-bold text-dark mb-2">Employees</h1>
+      <p class="text-secondary mb-0">Manage employee profiles and contact details.</p>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <span class="badge rounded-pill text-bg-light border px-3 py-2 text-dark">
+        <span class="fw-bold"><%= @employees.size %></span>
+        <%= @employees.size == 1 ? "employee" : "employees" %>
+      </span>
+      <%= link_to new_employee_path, class: "btn btn-primary px-3 py-2" do %>
+        <span class="me-1" aria-hidden="true">+</span> Add employee
+      <% end %>
+    </div>
+  </header>
+
+  <section class="card border-0 shadow-sm" aria-labelledby="employee-directory-title">
+    <div class="card-header bg-white border-bottom px-4 py-3">
+      <h2 id="employee-directory-title" class="h5 fw-bold mb-1">Employee directory</h2>
+      <p class="small text-secondary mb-0">Personal, contact, and location details for your team.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 employee-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" class="ps-4">Employee</th>
+            <th scope="col">Contact</th>
+            <th scope="col">Location</th>
+            <th scope="col">Address</th>
+            <th scope="col" class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if @employees.any? %>
+            <% @employees.each do |employee| %>
+              <% full_name = [employee.first_name, employee.middle_name, employee.last_name].compact_blank.join(" ") %>
+              <% display_name = full_name.presence || "Unnamed employee" %>
+              <% initials = [employee.first_name, employee.last_name].compact_blank.map { |name| name.first.upcase }.join.first(2) %>
+              <% location = [employee.city, employee.state, employee.country].compact_blank.join(", ") %>
+              <% address = [employee.address_line_1, employee.address_line_2].compact_blank.join(", ") %>
+              <tr>
+                <td class="ps-4">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="employee-avatar rounded-3 d-inline-flex align-items-center justify-content-center fw-bold" aria-hidden="true"><%= initials.presence || "HM" %></span>
+                    <div>
+                      <%= link_to display_name, employee_path(employee), class: "fw-semibold text-dark text-decoration-none" %>
+                      <div class="small text-secondary mt-1">ID #<%= employee.id %></div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <% if employee.personal_email.present? %>
+                    <%= mail_to employee.personal_email, employee.personal_email, class: "link-primary text-decoration-none" %>
+                  <% else %>
+                    <span class="text-secondary">—</span>
+                  <% end %>
+                </td>
+                <td>
+                  <span class="d-block"><%= location.presence || "—" %></span>
+                  <% if employee.pincode.present? %>
+                    <span class="small text-secondary">PIN <%= employee.pincode %></span>
+                  <% end %>
+                </td>
+                <td class="employee-address"><%= address.presence || "—" %></td>
+                <td class="text-end pe-4">
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for <%= display_name %>">
+                      Actions
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                      <li><%= link_to "View", employee_path(employee), class: "dropdown-item" %></li>
+                      <li><%= link_to "Edit", edit_employee_path(employee), class: "dropdown-item" %></li>
+                      <li><%= link_to "Delete", employee_path(employee), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "dropdown-item text-danger" %></li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          <% else %>
+            <tr>
+              <td colspan="5" class="text-center py-5">
+                <div class="col-md-8 col-lg-5 mx-auto">
+                  <div class="employee-empty-icon rounded-4 d-inline-flex align-items-center justify-content-center mb-3" aria-hidden="true">+</div>
+                  <h3 class="h5 fw-bold text-dark">No employees yet</h3>
+                  <p class="text-secondary mb-3">Add your first employee to start building the directory.</p>
+                  <%= link_to "Add first employee", new_employee_path, class: "btn btn-primary" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

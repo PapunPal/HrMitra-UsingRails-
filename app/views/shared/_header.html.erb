@@ -1,0 +1,22 @@
+<header class="navbar navbar-expand-lg bg-white border-bottom site-header">
+  <div class="container py-2">
+    <%= link_to root_path, class: "navbar-brand d-inline-flex align-items-center gap-2 fw-bold text-dark" do %>
+      <span class="brand-mark rounded-3 d-inline-flex align-items-center justify-content-center text-white" aria-hidden="true">HM</span>
+      <span>HR Mitra</span>
+    <% end %>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavigation">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><%= link_to "Home", root_path, class: "nav-link #{'active fw-semibold' if current_page?(root_path)}", aria: { current: ("page" if current_page?(root_path)) } %></li>
+        <li class="nav-item"><%= link_to "Employees", employees_path, class: "nav-link #{'active fw-semibold' if controller_name == 'employees'}", aria: { current: ("page" if controller_name == "employees") } %></li>
+        <li class="nav-item"><%= link_to "About", about_path, class: "nav-link #{'active fw-semibold' if current_page?(about_path)}", aria: { current: ("page" if current_page?(about_path)) } %></li>
+        <li class="nav-item"><%= link_to "Contact", contact_path, class: "nav-link #{'active fw-semibold' if current_page?(contact_path)}", aria: { current: ("page" if current_page?(contact_path)) } %></li>
+      </ul>
+      <%= link_to "Book a demo", contact_path, class: "btn btn-primary ms-lg-3" %>
+    </div>
+  </div>
+</header>

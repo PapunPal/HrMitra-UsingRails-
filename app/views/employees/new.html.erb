@@ -1,0 +1,21 @@
+<% content_for :title, "New Employee | Hr Mitra" %>
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-xl-10 col-xxl-9">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-3 p-md-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+            <div>
+              <p class="text-primary small text-uppercase fw-bold mb-1">Employee management</p>
+              <h1 class="h4 fw-bold text-dark mb-0">Add new employee</h1>
+            </div>
+            <%= link_to "Back to employees", employees_path, class: "btn btn-sm btn-outline-secondary" %>
+          </div>
+
+          <%= render "form", employee: @employee, submit_text: "Create employee" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

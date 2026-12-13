@@ -1,0 +1,40 @@
+<% content_for :title, "Employee Details | HR Mitra" %>
+
+<section class="container py-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <p class="small fw-bold text-primary text-uppercase mb-2">Employee profile</p>
+      <h1 class="h2 fw-bold text-dark mb-1">Employee Details</h1>
+      <p class="text-secondary mb-0">Employee ID: <%= @employee.id %></p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <%= link_to "Edit employee", edit_employee_path(@employee), class: "btn btn-primary" %>
+      <%= link_to "Back to employees", employees_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+
+  <section class="card border-0 shadow-sm" aria-labelledby="employee-name">
+    <div class="card-header bg-primary text-white px-4 py-3">
+      <h2 id="employee-name" class="h5 fw-bold mb-0">
+        <%= [@employee.first_name, @employee.middle_name, @employee.last_name].compact_blank.join(" ").presence || "Unnamed employee" %>
+      </h2>
+    </div>
+    <div class="card-body p-4 p-lg-5">
+      <div class="row g-3">
+        <div class="col-12"><h3 class="h6 text-uppercase text-secondary fw-bold mb-0">Personal information</h3></div>
+        <div class="col-12 col-md-4"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">First name</span><strong><%= @employee.first_name.presence || "—" %></strong></div></div>
+        <div class="col-12 col-md-4"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">Middle name</span><strong><%= @employee.middle_name.presence || "—" %></strong></div></div>
+        <div class="col-12 col-md-4"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">Last name</span><strong><%= @employee.last_name.presence || "—" %></strong></div></div>
+
+        <div class="col-12 mt-4"><h3 class="h6 text-uppercase text-secondary fw-bold mb-0">Contact & address</h3></div>
+        <div class="col-12 col-md-6"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">Personal email</span><strong><%= mail_to(@employee.personal_email) if @employee.personal_email.present? %><%= "—" if @employee.personal_email.blank? %></strong></div></div>
+        <div class="col-12 col-md-6"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">Pincode</span><strong><%= @employee.pincode.presence || "—" %></strong></div></div>
+        <div class="col-12 col-md-4"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">City</span><strong><%= @employee.city.presence || "—" %></strong></div></div>
+        <div class="col-12 col-md-4"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">State</span><strong><%= @employee.state.presence || "—" %></strong></div></div>
+        <div class="col-12 col-md-4"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">Country</span><strong><%= @employee.country.presence || "—" %></strong></div></div>
+        <div class="col-12 col-md-6"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">Address line 1</span><strong><%= @employee.address_line_1.presence || "—" %></strong></div></div>
+        <div class="col-12 col-md-6"><div class="bg-light rounded-3 p-3 h-100"><span class="d-block small text-secondary mb-1">Address line 2</span><strong><%= @employee.address_line_2.presence || "—" %></strong></div></div>
+      </div>
+    </div>
+  </section>
+</section>

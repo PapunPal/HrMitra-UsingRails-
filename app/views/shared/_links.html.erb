@@ -1,0 +1,22 @@
+<footer class="site-footer bg-white border-top mt-auto">
+  <div class="container py-4">
+    <div class="row align-items-center gy-3">
+      <div class="col-md-4">
+        <%= link_to root_path, class: "d-inline-flex align-items-center gap-2 text-decoration-none fw-bold text-dark" do %>
+          <span class="brand-mark brand-mark-sm rounded-3 d-inline-flex align-items-center justify-content-center text-white" aria-hidden="true">HM</span>
+          <span>HR Mitra</span>
+        <% end %>
+      </div>
+      <div class="col-md-4 text-md-center">
+        <p class="text-secondary small mb-0">Thoughtful tools for better workplaces.</p>
+      </div>
+      <nav class="col-md-4 d-flex flex-wrap justify-content-md-end gap-3" aria-label="Footer navigation">
+        <%= link_to "Employees", employees_path, class: "small text-secondary text-decoration-none" %>
+        <%= link_to "About", about_path, class: "small text-secondary text-decoration-none" %>
+        <%= link_to "Contact", contact_path, class: "small text-secondary text-decoration-none" %>
+        <%= link_to "Privacy", privacy_policy_path, class: "small text-secondary text-decoration-none" %>
+        <%= link_to "Terms", terms_and_conditions_path, class: "small text-secondary text-decoration-none" %>
+      </nav>
+    </div>
+  </div>
+</footer>

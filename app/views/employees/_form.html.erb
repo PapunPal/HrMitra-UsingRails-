@@ -1,0 +1,77 @@
+<%= form_with model: employee do |form| %>
+  <% if employee.errors.any? %>
+    <div class="alert alert-danger">
+      <p class="mb-1"><strong>Please fix these errors:</strong></p>
+      <ul class="mb-0">
+        <% employee.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset class="mb-3">
+    <legend class="h6 fw-bold mb-2">Personal information</legend>
+    <div class="row g-2">
+      <div class="col-12 col-md-4">
+        <%= form.label :first_name, "First name", class: "form-label small mb-1" %>
+        <%= form.text_field :first_name, class: "form-control form-control-sm", placeholder: "First name" %>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <%= form.label :middle_name, "Middle name", class: "form-label small mb-1" %>
+        <%= form.text_field :middle_name, class: "form-control form-control-sm", placeholder: "Middle name" %>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <%= form.label :last_name, "Last name", class: "form-label small mb-1" %>
+        <%= form.text_field :last_name, class: "form-control form-control-sm", placeholder: "Last name" %>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="mb-3">
+    <legend class="h6 fw-bold mb-2">Contact & address</legend>
+    <div class="row g-2">
+      <div class="col-12 col-md-4">
+        <%= form.label :personal_email, "Personal email", class: "form-label small mb-1" %>
+        <%= form.email_field :personal_email, class: "form-control form-control-sm", placeholder: "name@example.com" %>
+      </div>
+
+      <div class="col-6 col-md-2">
+        <%= form.label :city, "City", class: "form-label small mb-1" %>
+        <%= form.text_field :city, class: "form-control form-control-sm", placeholder: "City" %>
+      </div>
+
+      <div class="col-6 col-md-2">
+        <%= form.label :state, "State", class: "form-label small mb-1" %>
+        <%= form.text_field :state, class: "form-control form-control-sm", placeholder: "State" %>
+      </div>
+
+      <div class="col-6 col-md-2">
+        <%= form.label :country, "Country", class: "form-label small mb-1" %>
+        <%= form.text_field :country, class: "form-control form-control-sm", placeholder: "Country" %>
+      </div>
+
+      <div class="col-6 col-md-2">
+        <%= form.label :pincode, "Pincode", class: "form-label small mb-1" %>
+        <%= form.text_field :pincode, class: "form-control form-control-sm", placeholder: "Pincode" %>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <%= form.label :address_line_1, "Address line 1", class: "form-label small mb-1" %>
+        <%= form.text_field :address_line_1, class: "form-control form-control-sm", placeholder: "Street address" %>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <%= form.label :address_line_2, "Address line 2", class: "form-label small mb-1" %>
+        <%= form.text_field :address_line_2, class: "form-control form-control-sm", placeholder: "Apartment, suite, etc." %>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="d-flex flex-wrap gap-2 pt-1">
+    <%= form.submit submit_text, class: "btn btn-sm btn-primary px-3" %>
+    <%= link_to "Back To Employees", employees_path, class: "btn btn-sm btn-outline-secondary px-3" %>
+  </div>
+<% end %>

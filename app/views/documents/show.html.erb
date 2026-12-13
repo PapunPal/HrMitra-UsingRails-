@@ -1,0 +1,50 @@
+<% content_for :title, "Document Details | HR Mitra" %>
+
+<section class="container py-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <p class="small fw-bold text-primary text-uppercase mb-2">Document management</p>
+      <h1 class="h2 fw-bold text-dark mb-1">Document details</h1>
+      <p class="text-secondary mb-0">Document ID: <%= @document.id %></p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <%= link_to "Edit document", edit_document_path(@document), class: "btn btn-primary" %>
+      <%= link_to "Back to documents", documents_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+
+  <section class="card border-0 shadow-sm" aria-labelledby="document-name">
+    <div class="card-header bg-primary text-white px-4 py-3">
+      <h2 id="document-name" class="h5 fw-bold mb-0"><%= @document.name.presence || "Untitled document" %></h2>
+    </div>
+    <div class="card-body p-4 p-lg-5">
+    
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <div class="bg-light rounded-3 p-3 h-100">
+            <span class="d-block small text-secondary mb-1">Document file</span>
+            <% if @document.file.attached? %>
+              <%= image_tag @document.file.variant(resize_to_limit: [200, 200]), class: "document-image-preview mb-2 rounded", alt: @document.name.presence || "Document preview" %>
+              <br>
+              <%= link_to "Download File", rails_blob_path(@document.file, disposition: "attachment"), class: "text-decoration-none" %>
+            <% else %>
+              <span class="text-muted">No file attached</span>
+            <% end %>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="bg-light rounded-3 p-3 h-100">
+            <span class="d-block small text-secondary mb-1">Document type</span>
+            <strong><%= @document.doc_type.presence || "—" %></strong>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="bg-light rounded-3 p-3 h-100">
+            <span class="d-block small text-secondary mb-1">Employee</span>
+            <strong><%= link_to [@document.employee.first_name, @document.employee.last_name].compact_blank.join(" ").presence || "Unnamed employee", employee_path(@document.employee), class: "text-decoration-none" %></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
