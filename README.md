@@ -1,24 +1,46 @@
-# README
+# HR Mitra
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+HR Mitra is a Rails 8.1 employee and document management application with Devise authentication.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+- Ruby 4.0.6
+- Bundler
+- SQLite 3
+- Node.js is not required for normal development
 
-* System dependencies
+## Setup
 
-* Configuration
+```powershell
+bundle install
+bin/rails db:prepare
+bin/rails server
+```
 
-* Database creation
+Open `http://localhost:3000`.
 
-* Database initialization
+## Commands
 
-* How to run the test suite
+```powershell
+bin/rails console
+bin/rails test
+bin/rails db:migrate
+bin/rubocop
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+## Main Features
 
-* Deployment instructions
+- User registration and login with Devise
+- Employee management
+- Document management
+- Active Storage file attachments
 
-* ...
+## Environment
+
+Create a local environment file from the example, if one exists:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Never commit `.env`, `config/master.key`, databases, logs, uploaded files, or temporary files. Rails credentials remain under `config/credentials.yml.enc`.
