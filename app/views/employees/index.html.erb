@@ -39,11 +39,11 @@
         <tbody>
           <% if @employees.any? %>
             <% @employees.each do |employee| %>
-              <% full_name = [employee.first_name, employee.middle_name, employee.last_name].compact_blank.join(" ") %>
+              <% full_name = [employee.first_name, employee.last_name].compact_blank.join(" ") %>
               <% display_name = full_name.presence || "Unnamed employee" %>
               <% initials = [employee.first_name, employee.last_name].compact_blank.map { |name| name.first.upcase }.join.first(2) %>
               <% location = [employee.city, employee.state, employee.country].compact_blank.join(", ") %>
-              <% address = [employee.address_line_1, employee.address_line_2].compact_blank.join(", ") %>
+              <% address = [employee.address_line_1].compact_blank.join(", ") %>
               <tr>
                 <td class="ps-4">
                   <div class="d-flex align-items-center gap-3">
